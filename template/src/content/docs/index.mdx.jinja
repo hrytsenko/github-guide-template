@@ -1,0 +1,23 @@
+---
+title: Home
+template: splash
+hero:
+  title: {{ title | to_json(ensure_ascii=False) }}
+  tagline: {{ tagline | to_json(ensure_ascii=False) }}
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+A guide overview.
+
+## Topics
+
+<CardGrid>
+	<LinkCard
+		title="A topic"
+		description="A topic overview"
+		href={`${base}/topic/`}
+	/>
+</CardGrid>

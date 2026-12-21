@@ -1,0 +1,20 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import options from './src/starlight.mjs';
+
+const repo = 'https://github.com/{{ owner }}/{{ repo }}';
+
+export default defineConfig({
+	site: 'https://{{ owner }}.github.io',
+	base: '/{{ repo }}',
+	integrations: [
+		starlight({
+			title: {{ title | to_json(ensure_ascii=False) }},
+			description: {{ tagline | to_json(ensure_ascii=False) }},
+			social: [{ icon: 'github', label: 'GitHub', href: repo }],
+			customCss: ['./src/styles/custom.css'],
+			...options,
+		}),
+	],
+});

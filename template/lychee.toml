@@ -1,0 +1,2 @@
+scheme = ["https", "http"]
+extensions = ["md", "mdx"]

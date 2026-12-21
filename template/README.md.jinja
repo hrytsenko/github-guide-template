@@ -1,0 +1,31 @@
+# {{ title }}
+
+{{ tagline }}
+
+Published at [{{ title }}](https://{{ owner }}.github.io/{{ repo }}/), with a [slide deck](https://{{ owner }}.github.io/{{ repo }}/deck/).
+
+## Content
+
+```text
+src/content/docs/      # pages
+  index.mdx            # home
+  <topic>.md
+src/starlight.mjs      # sidebar
+src/assets/diagrams/   # diagrams
+  <topic>.d2
+  <topic>.svg
+deck/                  # slides
+  index.md
+```
+
+## Develop
+
+```sh
+npm install
+pre-commit install  # check each commit
+
+npm run build     # build guide and deck
+npm run guide     # serve guide
+npm run deck      # serve deck
+npm run diagrams  # render diagrams
+```

@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Workflows of the template, and those of the projects, which get the updates from the template.
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /template/.github/workflows
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 30
+    groups:
+      actions:
+        patterns: ["*"]

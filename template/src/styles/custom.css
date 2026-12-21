@@ -1,0 +1,16 @@
+/* Make the hero text span the full width and drop the large gap below it. */
+@media (min-width: 50rem) {
+	.hero {
+		grid-template-columns: 100%;
+		padding-bottom: 1rem;
+	}
+}
+
+.hero .copy > * {
+	max-width: none;
+}
+
+/* Round diagram corners for dark mode, because diagrams always have a white background. */
+.sl-markdown-content img {
+	border-radius: 0.5rem;
+}

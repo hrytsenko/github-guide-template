@@ -1,0 +1,73 @@
+_min_copier_version: "9.19"
+_subdirectory: template
+
+_skip_if_exists:
+  # Project-owned files, on create.
+  - /AGENTS.md
+  - /README.md
+  - /LICENSE
+  - /.vscode/settings.json
+  - /.vale/styles/config/vocabularies/default/accept.txt
+  - /public/favicon.svg
+  - /src/starlight.mjs
+  - /src/styles/custom.css
+  - /src/content/docs
+  - /src/assets/diagrams
+  - /deck/index.md
+  - /deck/theme.css
+_exclude:
+  # Project-owned files, on update.
+  - |-
+    {%- if _copier_operation == 'update' %}
+    /AGENTS.md
+    /README.md
+    /LICENSE
+    /.vscode/settings.json
+    /.vale/styles/config/vocabularies/default/accept.txt
+    /public/favicon.svg
+    /src/starlight.mjs
+    /src/styles/custom.css
+    /src/content/docs
+    /src/assets/diagrams
+    /deck/index.md
+    /deck/theme.css
+    {%- endif %}
+
+_message_after_copy: |
+  Set GitHub Actions as the source of GitHub Pages.
+  Install dependencies and build the site locally, then commit and push to https://github.com/{{ owner }}/{{ repo }}.
+
+_message_after_update: |
+  Resolve conflict markers, if any, install dependencies, render the diagrams, and build the site locally, then commit.
+
+owner:
+  type: str
+  help: GitHub user
+  validator: >-
+    {% if not owner | regex_search('^[a-z0-9]+(-[a-z0-9]+)*$') %}
+    Provide the GitHub user name in lowercase
+    {% endif %}
+
+repo:
+  type: str
+  help: GitHub repository
+  default: "{{ _copier_conf.dst_path | realpath | basename }}"
+  validator: >-
+    {% if not repo | regex_search('^[a-z0-9]+(-[a-z0-9]+)*$') %}
+    Provide the GitHub repository name in lowercase
+    {% endif %}
+
+author:
+  type: str
+  help: Guide author
+  validator: "{% if not author.strip() %}Provide the author name{% endif %}"
+
+title:
+  type: str
+  help: Guide title
+  validator: "{% if not title.strip() %}Choose the guide title{% endif %}"
+
+tagline:
+  type: str
+  help: Guide tagline
+  validator: "{% if not tagline.strip() %}Choose the guide tagline{% endif %}"
