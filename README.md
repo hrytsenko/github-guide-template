@@ -57,7 +57,14 @@ npm run diagrams
 
 ## How to adopt a project
 
-If the project differs much from the template, use an agent to bring it in line first.
+If the project differs much from the template, use an agent to bring it in line first, or to do the whole adoption:
+
+```text
+Adopt the template from https://github.com/hrytsenko/github-guide-template in this project, on a new branch.
+Follow "How to adopt a project" in its README. Change the project to fit the template, including README.md
+and AGENTS.md, but keep the content and the sidebar. Make sure that the build and the pre-commit hooks pass,
+and leave the changes uncommitted for review.
+```
 
 The workflows run on pushes to `main`: if the default branch of the project has another name, rename it first. Then, on a branch of the project:
 
