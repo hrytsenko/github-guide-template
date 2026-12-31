@@ -13,8 +13,7 @@ _skip_if_exists:
   - /src/styles/custom.css
   - /src/content/docs
   - /src/assets/diagrams
-  - /deck/index.md
-  - /deck/theme.css
+  - /deck
 _exclude:
   # Project-owned files, on update.
   - |-
@@ -29,8 +28,7 @@ _exclude:
     /src/styles/custom.css
     /src/content/docs
     /src/assets/diagrams
-    /deck/index.md
-    /deck/theme.css
+    /deck
     {%- endif %}
 
 _message_after_copy: |
