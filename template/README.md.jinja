@@ -20,12 +20,17 @@ deck/                  # slides
 
 ## Develop
 
+Set up the project once:
+
 ```sh
 npm install
-pre-commit install  # check each commit
+pre-commit install
+```
 
-npm run build     # build guide and deck
-npm run guide     # serve guide
-npm run deck      # serve deck
-npm run diagrams  # render diagrams
+Then use these commands to work on the guide and the deck:
+
+```sh
+npm run build  # render diagrams and build site
+npm run guide  # serve guide
+npm run deck   # serve deck
 ```

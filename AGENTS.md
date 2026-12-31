@@ -19,3 +19,7 @@ After a change to `copier.yml`, render a project into a new folder and check tha
 ```sh
 copier copy --vcs-ref HEAD --defaults -d owner=octo -d author=Octo -d title=Sample -d tagline=Sample. . ../sample-guide
 ```
+
+## Dependencies
+
+The tools that check this repository are bumped by hand: Copier in `.github/workflows/check-template.yml`, and zizmor in `.github/workflows/audit-workflows.yml` and `.pre-commit-config.yaml`. Keep the zizmor version the same in both files, since no check compares them.

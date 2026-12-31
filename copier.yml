@@ -38,7 +38,7 @@ _message_after_copy: |
   Install dependencies and build the site locally, then commit and push to https://github.com/{{ owner }}/{{ repo }}.
 
 _message_after_update: |
-  Resolve conflict markers, if any, install dependencies, render the diagrams, and build the site locally, then commit.
+  Resolve conflict markers, if any, install dependencies, and build the site locally, then commit.
 
 owner:
   type: str

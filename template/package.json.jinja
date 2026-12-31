@@ -4,10 +4,9 @@
   "private": true,
   "license": "MIT",
   "scripts": {
+    "build": "node scripts/diagrams.mjs && astro build && marp",
     "guide": "astro dev",
-    "deck": "marp --server",
-    "diagrams": "node scripts/diagrams.mjs",
-    "build": "astro build && marp"
+    "deck": "marp --server"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
