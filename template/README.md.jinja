@@ -6,6 +6,8 @@ Published at [{{ title }}](https://{{ owner }}.github.io/{{ repo }}/), with a [s
 
 ## Content
 
+The guide is built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/), the deck with [Marp](https://marp.app/), and the diagrams with [D2](https://d2lang.com/).
+
 ```text
 src/content/docs/      # pages
   index.mdx            # home
@@ -34,3 +36,17 @@ npm run build  # render diagrams and build site
 npm run guide  # serve guide
 npm run deck   # serve deck
 ```
+
+## Update
+
+The project is made from the [GitHub Guide Template](https://github.com/hrytsenko/github-guide-template) with [Copier](https://copier.readthedocs.io/).
+To get the latest version of the template, start from a clean working tree:
+
+```sh
+copier check-update            # check for new version
+copier update --skip-answered  # merge template changes
+npm install
+npm run build
+```
+
+Resolve conflicts, if any, before `npm install`, and commit after `npm run build`.
