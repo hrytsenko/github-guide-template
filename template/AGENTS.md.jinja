@@ -16,7 +16,7 @@ The deck presents the guide, which people then read on their own. A slide is not
 
 ## Checks
 
-CI checks the spelling with Vale, the web links with lychee, and each SVG against its specification. When Vale flags a word that is spelled right, such as a name or a term, add it to `.vale/styles/config/vocabularies/default/accept.txt`, one per line, rather than change the text.
+CI checks the spelling with Vale, the web links with lychee, and each SVG against its specification. When Vale flags a word that is spelled right, such as a name or a term, add it to `.vale/styles/config/vocabularies/default/accept.txt`, one per line, rather than change the text. When lychee rejects a link that works in a browser, such as one to a site that blocks CI, add a narrow pattern for it to `.lycheeignore`, one regular expression per line, rather than change `lychee.toml`.
 
 ## Template
 
