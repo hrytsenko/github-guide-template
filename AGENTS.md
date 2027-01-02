@@ -20,6 +20,12 @@ After a change to `copier.yml`, render a project into a new folder and check tha
 copier copy --vcs-ref HEAD --defaults -d owner=octo -d author=Octo -d title=Sample -d tagline=Sample. . ../sample-guide
 ```
 
+## Skills
+
+A skill for projects is written once, in `template/.agents/skills/`, where Codex and Antigravity look for it. Claude Code looks in `.claude/skills/`, so a one-line `.jinja` file there includes the skill. Do not replace it with a symlink: on Windows, Copier renders a symlink as a text file unless both the system and Git are set up for symlinks.
+
+The `update-template` skill brings over the changes to project-owned files, which Copier leaves alone. It is optional: a project must build and pass its checks after `copier update` alone. Keep the skill about the intent, not the steps.
+
 ## Dependencies
 
 The tools that check this repository are bumped by hand: Copier in `.github/workflows/check-template.yml`, and zizmor in `.github/workflows/audit-workflows.yml` and `.pre-commit-config.yaml`. Keep the zizmor version the same in both files, since no check compares them.

@@ -19,6 +19,8 @@ Workflows:
 
 Pre-commit hooks run the same checks locally.
 
+The `update-template` skill, for Codex, Antigravity, and Claude Code, updates the project to the latest version of the template.
+
 ## Which files a project owns
 
 Each file has one owner, the template or the project.
@@ -63,6 +65,9 @@ npm run build
 `update` needs a clean working tree.
 It merges the template's changes into the template-owned files and leaves the project-owned files alone.
 Resolve conflicts, if any, before `npm install`, and commit after `npm run build`.
+
+To also get the template's improvements to the project-owned files, ask an agent to use the `update-template` skill, either instead of these commands or after them, before you commit.
+The skill is optional: the project works without what it brings over.
 
 ## How to adopt a project
 
